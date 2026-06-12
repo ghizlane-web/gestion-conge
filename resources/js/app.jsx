@@ -8,6 +8,12 @@ import EmployeDashboard from './EmployeDashboard';
 import ProtectedRoute from './ProtectedRoute';
 import EmployeesList from './EmployeesList';
 import '../css/app.css';
+import PendingRequests from './PendingRequests';
+import OnLeaveEmployees from './OnLeaveEmployees';
+import Profile from './Profile';
+import EmployeeProfile from './EmployeeProfile';
+import EmployeeRequests from './EmployeeRequests';
+
 
 const container = document.getElementById('app');
 
@@ -33,6 +39,26 @@ if (container && !container._reactRootContainer) {
                     <ProtectedRoute allowedRole="admin">
                         <EmployeesList />
                     </ProtectedRoute>} />
+                <Route path="/admin-requests" element={
+                    <ProtectedRoute allowedRole="admin">
+                        {<PendingRequests />}
+                    </ProtectedRoute>
+                } />
+                <Route path="/employees/on-leave" element={
+                    <ProtectedRoute allowedRole="admin">
+                        <OnLeaveEmployees />
+                    </ProtectedRoute>
+                } />
+                <Route path="/profile" element={
+                    <ProtectedRoute allowedRole="admin">
+                        <Profile/>
+                    </ProtectedRoute>}/>
+                <Route path="/employee-profile" element={<EmployeeProfile/>} />
+                <Route path="/employee-requests" element={
+                    <ProtectedRoute allowedRole="employe">
+                        <EmployeeRequests/>
+                    </ProtectedRoute>}/>
+                
             </Routes>
         </Router>
     );

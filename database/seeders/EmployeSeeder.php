@@ -997,22 +997,5 @@ class EmployeSeeder extends Seeder
             'must_change_password' => true,
             'role'                 => 'employe'
         ]);
-
-
-
-
-
-
-
-        
-
-
-
-
-
-
-        
-       
-
     }
 }
